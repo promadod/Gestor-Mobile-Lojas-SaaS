@@ -34,6 +34,10 @@ api.interceptors.response.use(
 
     if (status === 403 && data?.assinatura_bloqueada) {
       salvarBloqueioAssinatura(data as AssinaturaBloqueadaPayload);
+      // Login trata a modal no próprio formulário (UX de inadimplência, não erro).
+      if (url.includes('/api/login/')) {
+        return Promise.reject(error);
+      }
       logout();
       if (!window.location.pathname.startsWith('/assinatura-bloqueada')) {
         window.location.replace('/assinatura-bloqueada');

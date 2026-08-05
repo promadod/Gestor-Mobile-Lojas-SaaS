@@ -8,6 +8,7 @@ import {
   saveSession,
 } from '../api/client';
 import type { AssinaturaBloqueadaPayload } from '../types';
+import AssinaturaBloqueadaModal from '../components/AssinaturaBloqueadaModal';
 
 function extrairErroLogin(err: unknown): string {
   if (axios.isAxiosError(err) && err.response?.data) {
@@ -15,7 +16,10 @@ function extrairErroLogin(err: unknown): string {
       erro?: string;
       detail?: string;
       non_field_errors?: string[];
+      assinatura_bloqueada?: boolean;
     };
+    // Não tratar bloqueio como “erro vermelho” genérico
+    if (data.assinatura_bloqueada) return '';
     if (data.erro) return data.erro;
     if (data.non_field_errors?.[0]) return data.non_field_errors[0];
     if (typeof data.detail === 'string') return data.detail;
@@ -29,6 +33,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [erro, setErro] = useState('');
   const [loading, setLoading] = useState(false);
+  const [bloqueio, setBloqueio] = useState<AssinaturaBloqueadaPayload | null>(null);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -44,8 +49,9 @@ export default function LoginPage() {
       navigate('/');
     } catch (err) {
       if (isAssinaturaBloqueadaError(err) && axios.isAxiosError(err)) {
-        salvarBloqueioAssinatura(err.response!.data as AssinaturaBloqueadaPayload);
-        navigate('/assinatura-bloqueada', { replace: true });
+        const payload = err.response!.data as AssinaturaBloqueadaPayload;
+        salvarBloqueioAssinatura(payload);
+        setBloqueio(payload);
         return;
       }
       setErro(extrairErroLogin(err));
@@ -98,6 +104,13 @@ export default function LoginPage() {
           </button>
         </form>
       </div>
+
+      {bloqueio && (
+        <AssinaturaBloqueadaModal
+          payload={bloqueio}
+          onClose={() => setBloqueio(null)}
+        />
+      )}
     </div>
   );
 }
