@@ -1,7 +1,13 @@
 import { FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { login, saveSession } from '../api/client';
+import {
+  isAssinaturaBloqueadaError,
+  login,
+  salvarBloqueioAssinatura,
+  saveSession,
+} from '../api/client';
+import type { AssinaturaBloqueadaPayload } from '../types';
 
 function extrairErroLogin(err: unknown): string {
   if (axios.isAxiosError(err) && err.response?.data) {
@@ -37,6 +43,11 @@ export default function LoginPage() {
       saveSession(data.token, data);
       navigate('/');
     } catch (err) {
+      if (isAssinaturaBloqueadaError(err) && axios.isAxiosError(err)) {
+        salvarBloqueioAssinatura(err.response!.data as AssinaturaBloqueadaPayload);
+        navigate('/assinatura-bloqueada', { replace: true });
+        return;
+      }
       setErro(extrairErroLogin(err));
     } finally {
       setLoading(false);

@@ -160,3 +160,17 @@ export interface EstoqueGestor {
   multi_loja: boolean;
   loja_id?: string;
 }
+
+/** Payload 403 quando a loja está bloqueada por assinatura (API Django). */
+export interface LojaBloqueio {
+  nome: string;
+  data_vencimento: string | null;
+  valor_mensalidade: string | null;
+  link_pagamento_atual: string;
+}
+
+export interface AssinaturaBloqueadaPayload {
+  erro?: string;
+  assinatura_bloqueada: true;
+  loja: LojaBloqueio;
+}
