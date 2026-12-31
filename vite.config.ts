@@ -9,7 +9,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Oneira Gestor',
+        name: 'Lince Brasil Gestor',
         short_name: 'Gestor',
         description: 'Painel de faturamento e relatórios para donos de loja',
         theme_color: '#0a0e17',

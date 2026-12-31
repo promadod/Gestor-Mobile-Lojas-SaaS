@@ -61,13 +61,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-mesh">
+    <div className="min-h-screen login-bg flex flex-col items-center justify-end px-6 pb-6">
       <div className="w-full max-w-sm">
-        <div className="text-center mb-8">
-          <div className="inline-flex w-16 h-16 rounded-2xl bg-accent/10 items-center justify-center mb-4 shadow-glow">
-            <span className="text-3xl">📊</span>
-          </div>
-          <h1 className="text-2xl font-bold text-white">Oneira Gestor</h1>
+        <div className="text-center mb-6">
+          <h1 className="text-2xl font-bold text-white">Lince Brasil Gestor</h1>
           <p className="text-muted text-sm mt-1">Painel mobile para gestores de lojas</p>
         </div>
 
